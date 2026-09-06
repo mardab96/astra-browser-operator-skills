@@ -1,0 +1,13 @@
+{
+  "click_url": "https://ad.example.test/click?gclid=Cj0KEXAMPLE123&utm_campaign=spring_launch&utm_source=google",
+  "landing_url": "https://example-plants.test/spring-box?utm_campaign=spring_launch&utm_source=google",
+  "consent_decision_time": 1.8,
+  "requests": [
+    {"url": "https://example-plants.test/spring-box", "time": 0.1},
+    {"url": "https://example-plants.test/style.css", "time": 0.2},
+    {"url": "https://www.googletagmanager.com/gtm.js?id=GTM-EXAMPLE", "time": 0.3},
+    {"url": "https://www.google-analytics.com/g/collect?v=2", "time": 0.5},
+    {"url": "https://connect.facebook.net/en_US/fbevents.js", "time": 1.2},
+    {"url": "https://bat.bing.com/action/0", "time": 2.4}
+  ]
+}

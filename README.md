@@ -1,6 +1,6 @@
-# 12 Browser Operator Skills for Performance Marketers
+# 12 GPT-6 Astra Skills for Marketers
 
-Written for GPT-6 Astra. Read-only by default.
+Twelve browser-operator skills written for GPT-6 Astra. Read-only by default.
 
 A pack of 12 skills for the half of paid media that lives in a browser, not
 in an exported spreadsheet: checking an ad against the page it sends people

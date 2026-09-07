@@ -88,7 +88,10 @@ Then `What this could not see`, `Missing data`, `Approval gates`.
 
 ## Practical example
 
-Illustrative made-up account data, not a real advertiser.
+Illustrative made-up account data, not a real advertiser. The full worked pair
+for this skill lives in `../examples/ad-to-landing-match-input.md` and
+`../examples/ad-to-landing-match-output.md`; read them together with the walk
+below rather than reconstructing the report shape from memory.
 
 Input: a Google Ads responsive search ad for a fictional plant-subscription
 brand. Headline read from the ad preview panel: "First Box Half Price."

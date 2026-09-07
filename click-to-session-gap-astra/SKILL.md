@@ -90,7 +90,11 @@ Then `What this could not see`, `Missing data`, `Approval gates`.
 
 ## Practical example
 
-Illustrative made-up account data, not a real advertiser.
+Illustrative made-up account data, not a real advertiser. The full worked pair
+for this skill lives in `../examples/click-path-input.md` and
+`../examples/click-path-output.md`, with the raw capture they were computed
+from in `../examples/click-path-capture.json`; the self-test asserts every
+transcript line in that output against what the scripts actually print.
 
 Input: a fictional plant-subscription brand's Google Ads click-tracking URL
 carrying `gclid` and `utm_campaign`, walked with the Network panel's

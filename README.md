@@ -100,7 +100,6 @@ cp -r astra-browser-operator-skills/*-astra \
       astra-browser-operator-skills/references \
       astra-browser-operator-skills/scripts \
       astra-browser-operator-skills/examples \
-      astra-browser-operator-skills/AGENTS.md \
       ~/.claude/skills/
 ```
 
@@ -108,17 +107,16 @@ Note the glob: `*-astra`, with no trailing slash. A trailing slash on a `cp
 -r` glob of directories collapses every copied `SKILL.md` into one file on
 macOS, because the shell expands `*-astra/` to a list of directory paths
 each ending in `/`, and `cp -r` then treats the LAST one as the destination
-name for all of them. Four extra lines are not optional:
+name for all of them. Three extra lines are not optional:
 
-- `references/` holds every threshold the skills cite and the read-only
-  contract they all quote. Without it, the thresholds do not resolve and the
-  contract has to be reconstructed from memory instead of quoted.
+- `references/` holds every threshold the skills cite, the read-only
+  contract they all quote, and `composition.md`, which says how the 12 skills
+  compose and which finding caps which other skill's confidence. Without it
+  the thresholds do not resolve and you have 12 prompts rather than a system.
 - `scripts/` is called by two skills and exercised by the self-test.
-- `AGENTS.md` holds how the 12 skills compose, including which finding caps
-  which other skill's confidence. Without it you have 12 prompts rather than
-  a system.
-- `examples/` holds the worked input-and-output pairs referenced from two of
-  the skills' practical examples.
+- `examples/` holds the worked input-and-output pairs cited from the practical
+  example sections of `ad-to-landing-page-match-astra` and
+  `click-to-session-gap-astra`.
 
 ### Other clients
 

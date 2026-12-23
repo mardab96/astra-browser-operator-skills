@@ -1,5 +1,7 @@
 # 12 GPT-6 Astra Skills for Marketers
 
+Full guide: [12 GPT-6 Astra Skills for Marketers](https://adlume.co/blog/gpt-6-astra-skills-for-marketers/) on the AdLume blog.
+
 Twelve browser-operator skills written for GPT-6 Astra. Read-only by default.
 
 A pack of 12 skills for the half of paid media that lives in a browser, not

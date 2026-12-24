@@ -5,12 +5,12 @@ landed on, and report which keys were lost on the way.
 Owning skill: `../click-to-session-gap-astra/SKILL.md`, which runs this
 against the ad platform's own click-tracking URL and the address bar reading
 taken once the page settles, and reports the lost keys under
-`tracking.param_loss_flag` (`../references/thresholds.md`).
+`tracking.param_loss_flag` (`../references/astra-thresholds.md`).
 
-A lost click identifier (`gclid`, `fbclid`, `msclkid`, `ttclid`, `li_fat_id`,
-`twclid`) or a lost `utm_*` parameter breaks attribution for that session
-whatever the platform's own reporting claims, because the tool on the landing
-side has nothing left to match the click back to.
+A lost click identifier (`gclid`, `gbraid`, `wbraid`, `fbclid`, `msclkid`,
+`ttclid`, `li_fat_id`, `twclid`) or lost `utm_*` parameter can prevent landing-side attribution
+matching. It is a routing signal to inspect the redirect and tracking setup,
+not proof of the platform's reported attribution outcome.
 
 Run:
     python3 scripts/query_param_loss.py <click_url> <landing_url>
@@ -22,7 +22,9 @@ import sys
 from urllib.parse import parse_qs, urlsplit
 
 TRACKED_PREFIXES = ("utm_",)
-TRACKED_CLICK_IDS = {"gclid", "fbclid", "msclkid", "ttclid", "li_fat_id", "twclid"}
+TRACKED_CLICK_IDS = {
+    "gclid", "gbraid", "wbraid", "fbclid", "msclkid", "ttclid", "li_fat_id", "twclid",
+}
 
 
 def is_tracked_key(key: str) -> bool:
@@ -41,16 +43,15 @@ def query_keys(url: str) -> set[str]:
 
 
 def lost_params(click_url: str, landing_url: str) -> list[str]:
-    """Tracked keys present on the click URL and absent on the landing URL.
+    """Tracked keys with a value on the click URL and none on the landing URL.
 
-    Presence, not value, is what is being checked: a key surviving with a
-    rewritten value is a different (rarer) defect than a key dropped outright,
-    and this function reports the drop.
+    A key that lands empty (`gclid=`) carries nothing, so it counts as lost. A
+    key surviving with a rewritten value is a different (rarer) defect and is
+    not reported here.
     """
-    click_keys = query_keys(click_url)
-    landing_keys = query_keys(landing_url)
-    lost = {k for k in click_keys if is_tracked_key(k)} - landing_keys
-    return sorted(lost)
+    sent = parse_qs(urlsplit(click_url).query)
+    landed = parse_qs(urlsplit(landing_url).query)
+    return sorted(k for k in sent if is_tracked_key(k) and k not in landed)
 
 
 def report(click_url: str, landing_url: str) -> str:

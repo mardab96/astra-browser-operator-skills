@@ -6,7 +6,7 @@ description: Use when any other skill in this pack, or any manual review, has re
 # Change Preview Without Submit
 
 Read-only contract: `../references/read-only-contract.md`. Thresholds cited
-here live in `../references/thresholds.md`.
+here live in `../references/astra-thresholds.md`.
 
 Every skill in this pack ends the same way when it reaches an irreversible
 click: it stops, captures the screen, and hands the decision to a person.

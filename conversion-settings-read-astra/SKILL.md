@@ -6,7 +6,7 @@ description: Use when a conversion action's own settings screen, counting method
 # Conversion Settings Screen Read
 
 Read-only contract: `../references/read-only-contract.md`. Thresholds cited
-here live in `../references/thresholds.md`.
+here live in `../references/astra-thresholds.md`.
 
 A reported conversion number is only as trustworthy as the settings behind
 it. This skill reads those settings directly off the platform's own screen,

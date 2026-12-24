@@ -6,7 +6,7 @@ description: Use when a competitor's currently running ads need to be read off a
 # Competitor Ad Library Sweep
 
 Read-only contract: `../references/read-only-contract.md`. Thresholds cited
-here live in `../references/thresholds.md`.
+here live in `../references/astra-thresholds.md`.
 
 A public ad library shows that an ad ran and roughly how long it has been
 running. It shows nothing about spend, clicks, or results. This skill reads

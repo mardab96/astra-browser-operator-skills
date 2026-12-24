@@ -39,7 +39,7 @@ recalibration reads as a fact.
 
 | Key | Value | Tag | Notes |
 |---|---|---|---|
-| `tracking.param_loss_flag` | **1 parameter lost** | [heuristic] | Any click identifier (`gclid`, `fbclid`, `msclkid`, `ttclid`, `li_fat_id`, `twclid`) or any `utm_*` parameter present on the ad's click URL and missing from the final landing URL is already enough to flag; this floor does not wait for a share. Computed by `../scripts/query_param_loss.py`, which reads both URLs and reports the exact keys lost, not just a count. |
+| `tracking.param_loss_flag` | **1 parameter lost** | [heuristic] | Any click identifier (`gclid`, `gbraid`, `wbraid`, `fbclid`, `msclkid`, `ttclid`, `li_fat_id`, `twclid`) or any `utm_*` parameter present on the ad's click URL and missing from the final landing URL is already enough to flag; this floor does not wait for a share. Computed by `../scripts/query_param_loss.py`, which reads both URLs and reports the exact keys lost, not just a count. |
 | `tracking.tags_before_consent` | **1 tag firing** before the consent decision is recorded on the banner | [heuristic] | Computed by `../scripts/tags_before_consent.py` from a captured list of network requests and the timestamp the consent decision was recorded. A non-essential tracking tag firing before that timestamp ran without the visitor's decision behind it, whatever the account's consent settings claim, and one such tag is already enough to flag. |
 
 ## Evidence

@@ -36,16 +36,16 @@ promise reads the same from skill to skill and never drifts between them.
 
 ## Why this exists
 
-GPT-6 Astra operates a browser directly: it reads what is on the screen and
-drives the interface itself, without a per-application API standing between
-it and the click. That is the capability this pack is written for, and it is
-the same capability that lets it walk a Google Ads panel or a landing page
-and also lets it submit a form, publish a change, or alter an account
-setting. The UK AI Safety Institute's `Critical` rating for the model in the
-cyber category (see `README.md` for the source) is why this pack treats that
-boundary as load-bearing rather than a courtesy. Read access answers the
-questions this pack exists to answer; the click that comes after is a
-business decision, not a browsing one, and it stays with a person.
+GPT-6 Astra can use Computer Use when the client or harness supplies an enabled
+browser or desktop environment and the required access and approvals. That can
+let it read a Google Ads panel or landing page and, where authorised, send
+browser actions that change a signed-in account. This pack imposes a stricter
+rule: it stops before a form submission, publication, account change, audience
+change, permission change, or payment. OpenAI says Astra reaches the Critical
+cybersecurity level under OpenAI's Preparedness Framework (see `README.md` for
+the source). Read access answers the questions this pack exists to answer; the
+click that comes after is a business decision, not a browsing one, and it stays
+with a person.
 
 ## What "stop" looks like in an output
 

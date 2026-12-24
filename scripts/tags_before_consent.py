@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
-"""Count tracking tags that fired before a consent decision was recorded.
+"""List configured tracking-domain requests observed before a consent decision.
 
 Owning skill: `../tracking-tag-presence-astra/SKILL.md`, which captures the
-list of network requests the browser's own Network panel shows for a page
-load, alongside the timestamp the consent banner recorded a decision, and
-reports the count against `tracking.tags_before_consent`
-(`../references/thresholds.md`). `../consent-banner-impact-astra/SKILL.md`
-runs the same script twice, once for the banner's Accept path and once for
-its Reject path, to compare the two.
+browser Network panel's requests and consent-decision timestamp. This script
+counts configured domains before that timestamp; it does not determine whether
+a request was cookieless, consent-mode behavior, legally impermissible, or
+otherwise a defect. `../consent-banner-impact-astra/SKILL.md` runs it for both
+Accept and Reject paths to compare observed requests.
 
 Input is a JSON file shaped:
 
@@ -34,6 +33,7 @@ from __future__ import annotations
 import json
 import sys
 from pathlib import Path
+from urllib.parse import urlsplit
 
 # Domains this script treats as a non-essential tracking tag rather than a
 # page asset. Read requests are still logged either way; this list decides
@@ -53,7 +53,17 @@ TAG_DOMAINS = (
 
 
 def is_tag_request(url: str) -> bool:
-    return any(domain in url for domain in TAG_DOMAINS)
+    """Match the request's own host (and path, where the entry has one).
+
+    A tag domain inside another URL's query string is not a request to it.
+    """
+    parts = urlsplit(url)
+    host = parts.hostname or ""
+    for entry in TAG_DOMAINS:
+        domain, _, path = entry.partition("/")
+        if (host == domain or host.endswith("." + domain)) and parts.path.startswith("/" + path if path else ""):
+            return True
+    return False
 
 
 def count_tags_before_consent(
@@ -86,11 +96,23 @@ def report(capture: dict) -> str:
             "tracking-tag-presence-astra to state directly, not one this "
             "script can compute a count for"
         )
+    unusable = sum(
+        1 for r in requests
+        if not r.get("url") or not isinstance(r.get("time"), (int, float))
+    )
+    if unusable:
+        return (
+            f"needs_data: {unusable} request(s) have no url or no numeric time, so "
+            "their order against the consent decision is unknown; complete the capture"
+        )
     count, matched = count_tags_before_consent(requests, consent_time)
     if count == 0:
-        return "PASS: no tracking tag fired before the consent decision"
+        return "PASS: no configured tracking-domain request observed before the consent decision"
     lines = "; ".join(matched)
-    return f"FLAG (tracking.tags_before_consent): {count} tag(s) before consent: {lines}"
+    return (
+        f"FLAG (tracking.tags_before_consent): {count} configured-domain request(s) "
+        f"before consent: {lines}. Inspect consent configuration and request behavior."
+    )
 
 
 def main(argv: list[str]) -> int:

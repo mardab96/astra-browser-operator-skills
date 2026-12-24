@@ -27,7 +27,7 @@ step that produced it, never a generic word like `screenshot` or `page`.
 ## `evidence.min_artifacts`
 
 Every output row needs `evidence.min_artifacts` worth of proof
-(`thresholds.md`) before it is a finding rather than a guess. A row under that
+(`astra-thresholds.md`) before it is a finding rather than a guess. A row under that
 floor is `needs_data`, whatever the reading looks like, because a finding
 nobody could re-open and check is a guess with a table drawn around it.
 

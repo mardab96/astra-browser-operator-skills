@@ -6,7 +6,7 @@ description: Use when a lead form or a checkout flow on a paid landing page need
 # Form And Checkout Walk
 
 Read-only contract: `../references/read-only-contract.md`. Thresholds cited
-here live in `../references/thresholds.md`.
+here live in `../references/astra-thresholds.md`.
 
 A page can look correct and still lose every visitor at the form. This skill
 walks the transactional path a paid click is meant to complete, field by

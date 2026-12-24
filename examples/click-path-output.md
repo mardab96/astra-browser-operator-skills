@@ -40,7 +40,7 @@ One line: three tags fired before the consent decision was recorded.
 `tags_before_consent.py` output:
 
 ```
-FLAG (tracking.tags_before_consent): 3 tag(s) before consent: https://www.googletagmanager.com/gtm.js?id=GTM-EXAMPLE; https://www.google-analytics.com/g/collect?v=2; https://connect.facebook.net/en_US/fbevents.js
+FLAG (tracking.tags_before_consent): 3 configured-domain request(s) before consent: https://www.googletagmanager.com/gtm.js?id=GTM-EXAMPLE; https://www.google-analytics.com/g/collect?v=2; https://connect.facebook.net/en_US/fbevents.js. Inspect consent configuration and request behavior.
 ```
 
 | Tag | Fired before consent (1.8s) | Time (s) | Evidence | Confidence |

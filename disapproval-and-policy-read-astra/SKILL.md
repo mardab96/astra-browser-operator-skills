@@ -6,7 +6,7 @@ description: Use when an ad, a product feed item or an account shows a disapprov
 # Disapproval And Policy Screen Read
 
 Read-only contract: `../references/read-only-contract.md`. Thresholds cited
-here live in `../references/thresholds.md`.
+here live in `../references/astra-thresholds.md`.
 
 A disapproval banner's headline reason is often shorter than the actual
 policy behind it. This skill reads the platform's own policy detail screen

@@ -16,7 +16,7 @@ that the script is deterministic, which is not the claim this pack makes.
   inside an unrelated URL's path or query string would pass the substring
   check and fail the hostname check, and this test asserts the two still
   agree on the fixture in this pack.
-- `references/thresholds.md` is re-parsed here independently of both
+- `references/astra-thresholds.md` is re-parsed here independently of both
   scripts, and the parsed values are asserted equal to the ones hardcoded in
   this file, so a value changed in the thresholds file turns this suite red
   instead of silently changing a script and its own test together.
@@ -45,7 +45,7 @@ SCRIPTS = ROOT / "scripts"
 EX = ROOT / "examples"
 CAPTURE = EX / "click-path-capture.json"
 CLICK_OUTPUT = EX / "click-path-output.md"
-THRESHOLDS = ROOT / "references" / "thresholds.md"
+THRESHOLDS = ROOT / "references" / "astra-thresholds.md"
 
 sys.path.insert(0, str(SCRIPTS))
 import query_param_loss  # noqa: E402
@@ -170,13 +170,35 @@ check(
 )
 
 
-# --- 3. thresholds.md re-parsed independently of both scripts --------------
+# Hand-countable cases the fixture does not contain.
+check(
+    "a tag domain inside another site's query string is not a tag request",
+    not tags_before_consent.is_tag_request("https://shop.test/a.css?ref=googletagmanager.com")
+    and tags_before_consent.is_tag_request("https://www.facebook.com/tr?id=1")
+    and not tags_before_consent.is_tag_request("https://www.facebook.com/somepage"),
+)
+check(
+    "a request without a time is needs_data, not a crash or a PASS",
+    tags_before_consent.report(
+        {"consent_decision_time": 2, "requests": [{"url": "https://bat.bing.com/x"}]}
+    ).startswith("needs_data"),
+)
+check(
+    "a click ID that lands empty, and a lost wbraid, are both reported lost",
+    query_param_loss.lost_params(
+        "https://a.test/?gclid=1&wbraid=2&utm_source=g", "https://a.test/p?gclid=&utm_source=g"
+    )
+    == ["gclid", "wbraid"],
+)
+
+
+# --- 3. astra-thresholds.md re-parsed independently of both scripts --------------
 
 def parse_threshold_row(key: str) -> str:
     text = THRESHOLDS.read_text(encoding="utf-8")
     match = re.search(rf"^\|\s*`{re.escape(key)}`\s*\|\s*\*\*(.+?)\*\*", text, re.M)
     if not match:
-        raise AssertionError(f"threshold key {key} not found in thresholds.md")
+        raise AssertionError(f"threshold key {key} not found in astra-thresholds.md")
     return match.group(1)
 
 
@@ -191,7 +213,7 @@ EXPECTED_THRESHOLDS = {
 for key, expected in EXPECTED_THRESHOLDS.items():
     actual = parse_threshold_row(key)
     check(
-        f"thresholds.md value for {key} matches what selftest.py expects",
+        f"astra-thresholds.md value for {key} matches what selftest.py expects",
         actual == expected,
         f"expected {expected!r}, got {actual!r}",
     )
@@ -202,7 +224,7 @@ all_keys = set(
     re.findall(r"^\|\s*`([a-z_]+\.[a-z_]+)`\s*\|", THRESHOLDS.read_text(encoding="utf-8"), re.M)
 )
 check(
-    "thresholds.md defines exactly the pack's 7 threshold keys",
+    "astra-thresholds.md defines exactly the pack's 7 threshold keys",
     all_keys
     == {
         "page.lcp_flag",

@@ -157,7 +157,7 @@ def value_restated(value: str, normalised: str) -> bool:
 
 def without_transcripts(text: str) -> str:
     """Drop fenced blocks: a transcript is what a script printed, and the
-    script read the number from thresholds.md at run time, so it is not a
+    script read the number from astra-thresholds.md at run time, so it is not a
     restatement to check against.
     """
     return re.sub(r"```.*?```", " ", text, flags=re.S)
@@ -186,9 +186,9 @@ def protected_values(thresholds_text: str) -> dict[str, str]:
 
 def pack_gates(paths: list[Path], root: Path) -> list[str]:
     problems: list[str] = []
-    thresholds = root / "references" / "thresholds.md"
+    thresholds = root / "references" / "astra-thresholds.md"
     if not thresholds.exists():
-        return ["references/thresholds.md is missing; every skill cites it"]
+        return ["references/astra-thresholds.md is missing; every skill cites it"]
 
     thresholds_text = thresholds.read_text(encoding="utf-8")
     known_keys = {
@@ -231,7 +231,7 @@ def pack_gates(paths: list[Path], root: Path) -> list[str]:
             if value_restated(value, normalised):
                 problems.append(
                     f"{rel}: restates the value '{value}', which belongs to "
-                    f"`{owner}` in references/thresholds.md. Cite the key instead"
+                    f"`{owner}` in references/astra-thresholds.md. Cite the key instead"
                 )
 
         guardrails = section(text, "Guardrails")
@@ -282,7 +282,7 @@ def pack_gates(paths: list[Path], root: Path) -> list[str]:
                 if value_restated(value, normalised):
                     problems.append(
                         f"{rel}: restates the value '{value}', which belongs to "
-                        f"`{owner}` in references/thresholds.md. Cite the key instead"
+                        f"`{owner}` in references/astra-thresholds.md. Cite the key instead"
                     )
 
     cited: set[str] = set()
@@ -291,7 +291,7 @@ def pack_gates(paths: list[Path], root: Path) -> list[str]:
             cited |= set(re.findall(r"`([a-z_]+\.[a-z_]+)`", path.read_text(encoding="utf-8")))
     for key in sorted(known_keys - cited):
         problems.append(
-            f"references/thresholds.md defines `{key}` and no skill, AGENTS.md "
+            f"references/astra-thresholds.md defines `{key}` and no skill, AGENTS.md "
             "or README.md cites it. Wire it in or delete it"
         )
 

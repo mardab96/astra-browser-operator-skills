@@ -6,7 +6,7 @@ description: Use when a specific ad's live preview and its Final URL destination
 # Ad To Landing Page Match Walk
 
 Read-only contract: `../references/read-only-contract.md`. Thresholds cited
-here live in `../references/thresholds.md`.
+here live in `../references/astra-thresholds.md`.
 
 A reader who clicks an ad is confirming a promise they already read, not
 discovering one. This skill checks that the promise is still visible on the
@@ -81,8 +81,8 @@ from a memory of what the ad said.
 
 One line naming the verdict per width, then:
 
-| Width | Ad claim | Ad offer | Claim above fold | Offer above fold | Verdict | Evidence | Confidence |
-|---|---|---|---|---|---|---|---|
+| Width | Ad claim | Ad offer | Claim above fold | Offer above fold | CTA/next-step match | Verdict | Evidence | Confidence |
+|---|---|---|---|---|---|---|---|---|
 
 Then `What this could not see`, `Missing data`, `Approval gates`.
 
@@ -94,20 +94,20 @@ for this skill lives in `../examples/ad-to-landing-match-input.md` and
 below rather than reconstructing the report shape from memory.
 
 Input: a Google Ads responsive search ad for a fictional plant-subscription
-brand. Headline read from the ad preview panel: "First Box Half Price."
-`Final URL` column reads `https://example-plants.test/spring-box`.
-
+brand. The preview headline reads "First Box Half Price," primary text says
+"Plant subscription delivered monthly," CTA says "Shop spring box," and the
+`Final URL` is `https://example-plants.test/spring-box`.
 Reading at the desktop width in `page.viewports`: the opened page's first
 heading reads "Spring Box, Delivered Monthly," with the half-price offer
 stated in the first paragraph below it, both above the fold. Full match on
 desktop.
 
-Reading at the mobile width in `page.viewports`: the same heading is
-present, but the hero image above it renders at 812 px tall on this
-viewport, pushing the half-price line below the first screen. It only
-appears after one scroll. Partial match on mobile under
-`match.above_fold_rule`: the claim, "Spring Box," is present unscrolled;
-the offer, half price, is not.
+Reading at the mobile width in `page.viewports`: the same heading is present,
+but the hero image above it renders at 812 px tall on this viewport, pushing
+the half-price offer below the first screen. It only appears after one scroll.
+Partial match on mobile under `match.above_fold_rule`: the supplied ad claim
+and monthly-subscription context are present unscrolled; the half-price offer
+is not. The CTA leads to the named spring-box page, so its next step matches.
 
 Declined: this reading does not conclude the ad is losing conversions because
 of the mobile gap. That would need the ad's own click-to-session and

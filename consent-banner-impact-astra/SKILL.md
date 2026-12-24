@@ -6,7 +6,7 @@ description: Use when the consent banner on a live page needs to be clicked thro
 # Consent Banner Impact Walk
 
 Read-only contract: `../references/read-only-contract.md`. Thresholds cited
-here live in `../references/thresholds.md`.
+here live in `../references/astra-thresholds.md`.
 
 A consent banner's own copy says what it will do. This skill checks what it
 actually does, by clicking its own choices in a disposable browser session

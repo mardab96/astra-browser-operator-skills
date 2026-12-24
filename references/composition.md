@@ -70,7 +70,7 @@ say. Apply them without being asked.
    `weekly-browser-readout-astra` may report a competitor's running ad as an
    activity note and never as evidence that the ad works.
 7. **Every output row needs `evidence.min_artifacts` worth of proof
-   (`references/thresholds.md`, `references/evidence-capture.md`) before it
+   (`references/astra-thresholds.md`, `references/evidence-capture.md`) before it
    is a finding.** A row under that floor is `needs_data`, whatever the
    reading looks like.
 8. **A missing or expired logged-in session stops the affected step, not the
@@ -106,7 +106,7 @@ independent route and asserts the two agree.
 
 ## Thresholds
 
-`references/thresholds.md` is the only home for a number. A skill cites the
+`references/astra-thresholds.md` is the only home for a number. A skill cites the
 key. `scripts/validate-skills.py` fails the pack if a skill restates a
 pinned value as prose, cites a key that does not exist, or cites a relative
 path that does not resolve.

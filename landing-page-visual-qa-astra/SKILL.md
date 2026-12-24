@@ -6,7 +6,7 @@ description: Use when a landing page that is currently receiving paid clicks nee
 # Landing Page Visual QA Pass
 
 Read-only contract: `../references/read-only-contract.md`. Thresholds cited
-here live in `../references/thresholds.md`.
+here live in `../references/astra-thresholds.md`.
 
 Paid traffic pays for every visitor whether the page renders correctly for
 them or not. This skill reads a landing page the way an arriving visitor

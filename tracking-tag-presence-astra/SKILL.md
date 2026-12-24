@@ -6,7 +6,7 @@ description: Use when the tags actually firing on a live page need to be read of
 # Tracking Tag Presence Check
 
 Read-only contract: `../references/read-only-contract.md`. Thresholds cited
-here live in `../references/thresholds.md`.
+here live in `../references/astra-thresholds.md`.
 
 A container labelled "published" says what version is live, not what actually
 fires on a given page load. This skill reads the tags a real page load

@@ -6,7 +6,7 @@ description: Use when a week of browser-operator runs across this pack needs to 
 # The Weekly Browser Readout
 
 Read-only contract: `../references/read-only-contract.md`. Thresholds cited
-here live in `../references/thresholds.md`.
+here live in `../references/astra-thresholds.md`.
 
 Eleven skills produce eleven separate findings across a week. This skill
 composes them into one readout a client or a stakeholder will actually read,

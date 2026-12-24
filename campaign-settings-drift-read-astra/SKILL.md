@@ -6,7 +6,7 @@ description: Use when a campaign's live settings, budget, bid strategy, targetin
 # Campaign Settings Drift Read
 
 Read-only contract: `../references/read-only-contract.md`. Thresholds cited
-here live in `../references/thresholds.md`.
+here live in `../references/astra-thresholds.md`.
 
 A campaign's performance can change because the market changed, or because
 someone changed a setting and never wrote it down. This skill reads the

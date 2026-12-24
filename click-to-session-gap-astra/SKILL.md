@@ -6,7 +6,7 @@ description: Use when clicks are recorded on the ad platform but a lower share o
 # Click To Session Gap Walk
 
 Read-only contract: `../references/read-only-contract.md`. Thresholds cited
-here live in `../references/thresholds.md`.
+here live in `../references/astra-thresholds.md`.
 
 A click count and a session count disagreeing is usually blamed on the
 creative. Most of the time the click never survived its own redirect chain,
